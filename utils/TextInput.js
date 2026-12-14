@@ -11,3 +11,13 @@ export async function getText(message, args) {
 export function uniq(arr) {
   return [...new Set(arr)];
 }
+
+// Si les arguments ont perdu les retours à la ligne, reprend le contenu brut du message.
+export function multilineText(message, args) {
+  const joined = (args || []).join(" ");
+  if (joined.includes("\n")) return joined;
+  const content = typeof message.content === "string" ? message.content : "";
+  const newline = content.indexOf("\n");
+  if (newline !== -1) return content.slice(newline + 1);
+  return joined;
+}
