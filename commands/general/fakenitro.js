@@ -3,7 +3,7 @@ import { log } from "../../utils/functions.js";
 export default {
   name: "fakenitro",
   description: "Generate fake Nitro gift links",
-  aliases: ["nitro", "freegift"],
+  aliases: ["freegift"],
   usage: "[amount]",
   category: "general",
   type: "both",

@@ -8,7 +8,7 @@ Rich Presence is Discord's feature that lets you display a **custom activity sta
 - 📺 **What you're watching** with thumbnails
 - 🎯 **Custom activities** with your own branding
 
-**Vexil's RPC system** is super advanced - it supports **Discord application assets**, **external URLs**, **custom buttons**, and **real-time updates**!
+**AZUR SB's RPC system** is super advanced - it supports **Discord application assets**, **external URLs**, **custom buttons**, and **real-time updates**!
 
 ---
 
@@ -53,13 +53,13 @@ Rich Presence is Discord's feature that lets you display a **custom activity sta
 
 1. **Go to** "General Information" tab
 2. **Copy** the "Application ID" 
-3. **Save** it - you'll need this for Vexil!
+3. **Save** it - you'll need this for AZUR SB!
 
 **Example Application ID:** `1522275745450168462`
 
 ---
 
-## 🎯 Using RPC Commands in Vexil
+## 🎯 Using RPC Commands in AZUR SB
 
 ### 🚀 **Basic Commands**
 
@@ -93,7 +93,7 @@ Rich Presence is Discord's feature that lets you display a **custom activity sta
 
 #### **Method 1: Discord Application Assets** (Recommended)
 ```
-+rpc setLargeImage vexil        → Uses "vexil" from your app
++rpc setLargeImage AZUR SB        → Uses "AZUR SB" from your app
 +rpc setSmallImage thunder      → Uses "thunder" from your app
 ```
 
@@ -111,7 +111,7 @@ Rich Presence is Discord's feature that lets you display a **custom activity sta
 
 ### 🎨 **Image Hover Text**
 ```
-+rpc setLargeText "Vexil Selfbot v2.0"
++rpc setLargeText "Azur SB v2.0"
 +rpc setSmallText "github.com/faiz4sure"
 ```
 
@@ -121,7 +121,7 @@ Rich Presence is Discord's feature that lets you display a **custom activity sta
 
 ### 🎯 **Adding Buttons**
 ```
-+rpc addButton "Visit GitHub" https://github.com/faiz4sure/Vexil
++rpc addButton "Visit GitHub" https://github.com/faiz4sure/azur-sb
 +rpc addButton "Support Server" https://discord.gg/b3hZG4R7Mf
 ```
 
@@ -202,7 +202,7 @@ rpc:
   application_id: "1522275745450168462"
   default:
     type: "PLAYING"
-    name: "Vexil Selfbot"
+    name: "Azur SB"
     details: "Summoning Silence"
     state: "github.com/faiz4sure"
     url: ""
@@ -214,13 +214,13 @@ rpc:
       start: null
       end: null
     assets:
-      large_image: "vexil"
-      large_text: "Vexil Selfbot"
+      large_image: "AZUR SB"
+      large_text: "Azur SB"
       small_image: "thunder"
       small_text: "github.com/faiz4sure"
     buttons:
       - label: "GitHub"
-        url: "https://github.com/faiz4sure/Vexil"
+        url: "https://github.com/faiz4sure/azur-sb"
       - label: "Support"
         url: "https://discord.gg/b3hZG4R7Mf"
 ```
@@ -251,7 +251,7 @@ rpc:
 
 ### ⚡ **Examples:**
 ```
-"vexil"                    → API call → Asset ID
+"AZUR SB"                    → API call → Asset ID
 "929325841350000660"      → Used directly
 "https://example.com/img" → Used directly
 "mp:attachments/..."      → Used directly
@@ -306,7 +306,7 @@ rpc:
 
 ### 📚 **Resources:**
 - **Discord Developer Portal:** https://discord.com/developers/applications
-- **Vexil Support:** https://discord.gg/b3hZG4R7Mf
+- **AZUR SB Support:** https://discord.gg/b3hZG4R7Mf
 - **Asset Guidelines:** 512x512px for large, 128x128px for small
 
 ### 💬 **Get Help:**
@@ -355,8 +355,8 @@ Remember: Your imagination is the limit! Create unique, engaging statuses that r
 
 <div align="center">
 
-**Made with ❤️ by the Vexil Team**
+**Made with ❤️ by the AZUR SB Team**
 
-[Join Our Discord](https://discord.gg/b3hZG4R7Mf) | [GitHub Repository](https://github.com/faiz4sure/Vexil)
+[Join Our Discord](https://discord.gg/b3hZG4R7Mf) | [GitHub Repository](https://github.com/faiz4sure/azur-sb)
 
 </div>

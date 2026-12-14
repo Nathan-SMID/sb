@@ -1,0 +1,2 @@
+import { api, sleep, TYPES, relations, byType, cleanId, validId, resolveUser } from "../../utils/FriendKit.js";
+export default { name:"blocklist", description:"Liste des utilisateurs bloqués", usage:"blocklist", category:"friend", cooldown:4, async execute(client,message){ const list=byType(client,TYPES.BLOCKED); const lines=list.map(r=>(r.user?.tag||r.userId)+" "+r.userId); return message.channel.send(lines.length?"> "+lines.slice(0,50).join("\n")+"\n> ("+lines.length+")":"> Aucun bloqué."); } };

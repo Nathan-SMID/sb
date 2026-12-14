@@ -2,7 +2,7 @@ import { wait } from "../../utils/functions.js";
 
 export default {
   name: "coinflip",
-  aliases: ["cf", "flip", "coin"],
+  aliases: ["cf", "coin"],
   description: "Flip a coin and get heads or tails",
   usage: "coinflip",
   category: "fun",

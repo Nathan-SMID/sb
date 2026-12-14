@@ -3,7 +3,7 @@ import { log } from '../../utils/functions.js';
 export default {
   name: "renamerole",
   description: "Rename a role and optionally set its color",
-  aliases: ["rolecolor", "rolename", "editrole"],
+  aliases: ["rolename", "editrole"],
   usage: '<role> <new_name> [color hex]',
   category: 'server',
   type: 'server_only',

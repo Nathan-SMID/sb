@@ -3,7 +3,6 @@ import { log } from '../../utils/functions.js';
 export default {
     name: 'lock',
     description: 'Lock the channel to prevent sending messages.',
-    aliases: ['lockdown', 'lockcategory'],
     usage: '[reason]',
     category: 'moderation',
     type: 'server_only',

@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import { log } from '../../utils/functions.js';
+import { log, loadConfig } from '../../utils/functions.js';
 
 export default {
     name: 'help',
@@ -36,8 +36,9 @@ export default {
                 const sortedCategories = Array.from(categories).sort();
                 
                 // Create help message with categories only
+                const emoji = (loadConfig().selfbot && loadConfig().selfbot.help_emoji) || '⚡';
                 let helpMessage = [
-                    '> **⚡ Vexil Help Menu**',
+                    `> **${emoji} AZUR SB Help Menu**`,
                     `> **Prefix:** \`${prefix}\``,
                     '> ',
                     '> **Available Categories:**'

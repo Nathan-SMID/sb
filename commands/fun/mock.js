@@ -1,6 +1,6 @@
 export default {
   name: "mock",
-  aliases: ["spongebob", "mocksponge"],
+  aliases: ["mocksponge"],
   description: "Convert text to mocking spongebob format",
   usage: "mock <text>",
   category: "fun",

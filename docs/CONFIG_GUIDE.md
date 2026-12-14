@@ -179,8 +179,8 @@ vc_command:
 
 ```yaml
 nuke:
-  nuke_message: "@everyone Vexil was here! https://github.com/faiz4sure/Vexil"
-  server_name: "Vexil owns this server!"
+  nuke_message: "@everyone AZUR SB was here! https://github.com/faiz4sure/azur-sb"
+  server_name: "AZUR SB owns this server!"
   channels:
     - "Nuked by self"
     - "crushed"

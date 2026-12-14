@@ -88,7 +88,7 @@ export default {
               if (task.signal.aborted) return;
               return message.guild.members
                 .unban(bannedUser.id, {
-                  reason: "Mass unban initiated by Vexil selfbot",
+                  reason: "Mass unban initiated by Azur SB",
                 })
                 .catch((err) => {
                   log(

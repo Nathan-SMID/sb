@@ -1,0 +1,4 @@
+import { api, sleep, TYPES, relations, byType, cleanId, validId, resolveUser } from "../../utils/FriendKit.js";
+import fs from "fs"; import path from "path";
+const FILE=path.join(process.cwd(),"data","friendsince.json");
+export default { name:"removeallfriend", description:"Supprimer tous les amis", usage:"removeallfriend confirm [ID1] [ID2] ...", category:"friend", cooldown:60, async execute(client,message,args){ if(args[0]!=="confirm") return message.channel.send("> ⚠️ Confirme avec `removeallfriend confirm [IDs à garder]`"); const keep=new Set(args.slice(1).map(cleanId).filter(validId)); const list=byType(client,TYPES.FRIEND).map(r=>r.userId||r.user?.id).filter(id=>id&&!keep.has(id)); let n=0; for(const id of list){ try{ await api(client,"DELETE","/users/@me/relationships/"+id); n++; }catch(e){} await sleep(200); } return message.channel.send("> ✅ "+n+" ami(s) supprimé(s)."); } };

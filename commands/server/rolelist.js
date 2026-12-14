@@ -3,7 +3,7 @@ import { log } from '../../utils/functions.js';
 export default {
   name: "rolelist",
   description: "List all server roles and info",
-  aliases: ["roles", "listroles", "serverroles"],
+  aliases: ["listroles", "serverroles"],
   usage: 'rolelist',
   category: 'server',
   type: 'server_only',

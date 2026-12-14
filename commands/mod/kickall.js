@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"kickall", description:"Kicker tous les membres", usage:"kickall --confirm <guildId>", category:"mod", cooldown:60, async execute(client,message,args){ if(!await confirmMass(client,message,args,"kickall")) return; const list=[...message.guild.members.cache.values()].filter(m=>!m.user.bot&&m.id!==client.user.id&&m.kickable); const n=await bulk(list,m=>m.kick()); return message.channel.send("> ✅ "+n+" membre(s) kické(s)."); } };

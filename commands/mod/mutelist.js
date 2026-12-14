@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"mutelist", description:"Lister les membres mute", usage:"mutelist", category:"mod", cooldown:5, async execute(client,message){ const list=[...message.guild.members.cache.values()].filter(m=>m.isCommunicationDisabled?.()||m.roles.cache.some(r=>r.name.toLowerCase().includes("mute"))); return message.channel.send(list.length?"> "+list.map(m=>m.user.tag).join("\n"):"> Aucun membre mute."); } };

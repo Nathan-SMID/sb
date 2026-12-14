@@ -3,7 +3,7 @@ import { log } from '../../utils/functions.js';
 export default {
   name: "massnick",
   description: "Mass change member nicknames.",
-  aliases: ["nickall", "allnick"],
+  aliases: ["allnick"],
   usage: '<nickname>',
   category: 'server',
   type: 'server_only',

@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"delrole", description:"Retirer un rôle à un membre", usage:"delrole <@user> <@role|id>", category:"mod", cooldown:3, async execute(client,message,args){ const m=resolveMember(message,args[0]); const r=resolveRole(message,args[1]); if(!m||!r) return message.channel.send("> Mentionne un membre et un rôle."); try { await m.roles.remove(r); return message.channel.send("> ✅ Rôle retiré."); } catch(e){ return message.channel.send("> ❌ "+e.message); } } };

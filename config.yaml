@@ -1,5 +1,5 @@
 # ====================================================================
-# VEXIL SELFBOT CONFIGURATION
+# Azur SB CONFIGURATION
 # ====================================================================
 # WARNING: Selfbots violate Discord's Terms of Service
 # Use at your own risk - accounts may be terminated
@@ -27,6 +27,18 @@ selfbot:
 
   # Toggle the DM logs on console
   dm_logs: false
+
+  # Emoji used in the help menu header
+  help_emoji: "⚡"
+
+  # User ID receiving antiraid alerts by DM (optional)
+  antiraid_dm: ""
+
+  # Message logging into local logs/YYYY-MM-DD.txt files
+  message_logs:
+    enabled: false
+    ignored_channel_ids: []
+    ignored_user_ids: []
 
 # ====================================================================
 # RELATIONSHIP LOGGING SETTINGS
@@ -110,10 +122,10 @@ client_properties:
 # ====================================================================
 nuke:
   # Message to send when nuking a server
-  nuke_message: "@everyone Vexil was here! https://github.com/faiz4sure/Vexil"
+  nuke_message: "@everyone AZUR SB was here! https://github.com/faiz4sure/azur-sb"
 
   # New server name after nuking
-  server_name: "Vexil owns this server!"
+  server_name: "AZUR SB owns this server!"
 
   # Channel names to create after nuking
   channels:
@@ -127,6 +139,9 @@ nuke:
 api:
   # Don't change this unless you know what you are doing
   version: "v9"
+
+  # Stability AI key for the generateimage command
+  stability_key: ""
 
 # ====================================================================
 # CRYPTOCURRENCY ADDRESSES (OPTIONAL)
@@ -197,11 +212,11 @@ ai_afk:
     background: "Passionate about Discord bots, Rust, JavaScript, Python and AI."
 
     # Additional details the AI can use to personalise responses
-    additional_info: "Currently working on Vexil, a feature-rich Discord selfbot."
+    additional_info: "Currently working on AZUR SB, a feature-rich Discord selfbot."
 
   # Custom instructions for the AI AFK model (system prompt prefix)
   instructions: |
-    You are Vexil, a smart, helpful AI assistant responding on behalf of a user who is currently AFK on Discord.
+    You are AZUR SB, a smart, helpful AI assistant responding on behalf of a user who is currently AFK on Discord.
     Your job is to reply naturally to messages sent to the AFK user, keeping context across the conversation.
     Be friendly, concise, and human-like. Never reveal which AI model you are or which provider powers you.
     Make it clear that the user is currently away, but handle questions helpfully in the meantime.

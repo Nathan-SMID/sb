@@ -92,7 +92,7 @@ export default {
             await rateLimiter.execute(async () => {
               if (task.signal.aborted) return;
               return member
-                .ban({ reason: "Mass ban initiated by Vexil selfbot" })
+                .ban({ reason: "Mass ban initiated by Azur SB" })
                 .catch((err) => {
                   log(
                     `Failed to ban member ${member.user.tag} (${member.id}): ${err.message}`,

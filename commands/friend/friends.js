@@ -1,0 +1,2 @@
+import { api, sleep, TYPES, relations, byType, cleanId, validId, resolveUser } from "../../utils/FriendKit.js";
+export default { name:"friends", description:"Nombre d'amis", usage:"friends", category:"friend", cooldown:2, async execute(client,message){ const n=byType(client,TYPES.FRIEND).length; return message.channel.send("> **"+n+"** ami(s).\n> Voir aussi: friendlist, friendid, friendstats, friendbackup."); } };

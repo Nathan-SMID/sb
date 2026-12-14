@@ -3,7 +3,7 @@ import { log, wait } from "../../utils/functions.js";
 export default {
   name: "fakehack",
   description: "Simulate hacking someone with a fake terminal output",
-  aliases: ["hack", "fh"],
+  aliases: ["fh"],
   usage: "<@user/userID>",
   category: "general",
   cooldown: 10,

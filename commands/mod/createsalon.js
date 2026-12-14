@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"createsalon", description:"Créer un salon", usage:"createsalon <nom> [category_id]", category:"mod", cooldown:5, async execute(client,message,args){ const name=args.join(" "); if(!name) return message.channel.send("> Usage: createsalon <nom>"); try { const c=await message.guild.channels.create(name,{type:"GUILD_TEXT"}); return message.channel.send("> ✅ "+c); } catch(e){ return message.channel.send("> ❌ "+e.message); } } };

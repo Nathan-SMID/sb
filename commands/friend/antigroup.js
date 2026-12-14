@@ -1,0 +1,4 @@
+import { api, sleep, TYPES, relations, byType, cleanId, validId, resolveUser } from "../../utils/FriendKit.js";
+import fs from "fs"; import path from "path";
+const FILE=path.join(process.cwd(),"data","antigroup.json");
+export default { name:"antigroup", description:"Bloquer les ajouts en groupe", usage:"antigroup on <message> | off", category:"friend", cooldown:2, async execute(client,message,args){ const sub=args[0]; if(sub==="off"){ fs.writeFileSync(FILE,JSON.stringify({enabled:false,text:""})); return message.channel.send("> antigroup: off"); } if(sub==="on"){ const d={enabled:true,text:args.slice(1).join(" ")||"Je ne rejoins pas de groupes."}; fs.mkdirSync(path.dirname(FILE),{recursive:true}); fs.writeFileSync(FILE,JSON.stringify(d)); return message.channel.send("> antigroup: on"); } return message.channel.send("> Usage: antigroup on <message> | off"); } };

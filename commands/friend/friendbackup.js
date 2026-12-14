@@ -1,0 +1,3 @@
+import { api, sleep, TYPES, relations, byType, cleanId, validId, resolveUser } from "../../utils/FriendKit.js";
+import fs from "fs"; import path from "path";
+export default { name:"friendbackup", description:"Sauvegarder la liste d'amis", usage:"friendbackup", category:"friend", cooldown:10, async execute(client,message){ const list=byType(client,TYPES.FRIEND).map(r=>({id:r.userId||r.user?.id,tag:r.user?.tag||null})); const dir=path.join(process.cwd(),"data"); fs.mkdirSync(dir,{recursive:true}); const file=path.join(dir,"friendbackup.json"); fs.writeFileSync(file,JSON.stringify({date:new Date().toISOString(),count:list.length,friends:list},null,2)); return message.channel.send("> ✅ "+list.length+" amis sauvegardés dans data/friendbackup.json"); } };

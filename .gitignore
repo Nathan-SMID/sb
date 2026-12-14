@@ -1,0 +1,10 @@
+node_modules/
+data/
+temp/
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+commands/fun/con.js

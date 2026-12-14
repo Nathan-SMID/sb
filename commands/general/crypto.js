@@ -2,7 +2,7 @@ import axios from "axios";
 
 export default {
   name: "latestcrypto",
-  aliases: ["price", "cryptoprice", "cryptoinfo", "crypto"],
+  aliases: ["cryptoprice", "cryptoinfo", "crypto"],
   description: "Get latest cryptocurrency price info",
   usage: "latestcrypto <currency>",
   category: "general",

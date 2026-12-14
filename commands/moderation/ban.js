@@ -1,7 +1,7 @@
 export default {
     name: 'ban',
     description: 'Ban a member or user by ID.',
-    aliases: ['banuser', 'hackban'],
+    aliases: ['banuser'],
     usage: '<@member/ID> [reason]',
     category: 'moderation',
     type: 'server_only',

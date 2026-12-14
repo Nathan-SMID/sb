@@ -106,7 +106,7 @@ function buildSystemPrompt(userName, reason, cfg) {
 
   return `${ins.trim()}
 
-You are Vexil, an AI assistant responding on behalf of **${userName}** who is currently AFK on Discord.
+You are AZUR SB, an AI assistant responding on behalf of **${userName}** who is currently AFK on Discord.
 Reason for being AFK: ${reason || "No reason given"}
 
 USER BACKGROUND (for context – do NOT recite this verbatim):
@@ -124,7 +124,7 @@ HARD RULES:
 7. only greet on the very first message from a new person; skip greetings on follow-ups
 8. make it clear the user is currently away, but still be helpful
 9. respond directly to what was said – do not force the user's background into every reply
-10. you represent ${userName} – you are NOT them, you are Vexil, their assistant`;
+10. you represent ${userName} – you are NOT them, you are AZUR SB, their assistant`;
 }
 
 /**

@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"unnickall", description:"Réinitialiser tous les pseudos", usage:"unnickall --confirm <guildId>", category:"mod", cooldown:60, async execute(client,message,args){ if(!await confirmMass(client,message,args,"unnickall")) return; const list=[...message.guild.members.cache.values()].filter(m=>m.nickname); const n=await bulk(list,m=>m.setNickname(null)); return message.channel.send("> ✅ "+n+" pseudo(s) reset."); } };

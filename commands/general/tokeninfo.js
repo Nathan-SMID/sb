@@ -4,7 +4,7 @@ import axios from "axios";
 export default {
   name: "tokeninfo",
   description: "Get information about a Discord token",
-  aliases: ["token", "tinfo"],
+  aliases: ["tinfo"],
   usage: "<token>",
   category: "general",
   type: "both",

@@ -2,7 +2,7 @@ import figlet from "figlet";
 
 export default {
   name: "ascii",
-  aliases: ["asciiart", "figlet", "big"],
+  aliases: ["asciiart", "big"],
   description: "Convert text to ASCII art",
   usage: 'ascii [font] <text> (Use "ascii fonts" to see available fonts)',
   category: "fun",

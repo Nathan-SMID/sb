@@ -79,8 +79,8 @@ export async function logRelationship(options) {
             
             // Send webhook
             await webhookClient.send({
-                username: 'Vexil Selfbot',
-                avatarURL: 'https://i.postimg.cc/ZKc6v48X/vexil-centre.png', // You can change this to your logo
+                username: 'Azur SB',
+                avatarURL: 'https://i.postimg.cc/ZKc6v48X/azur-sb-centre.png', // You can change this to your logo
                 embeds: [webhookEmbed]
             });
         } catch (error) {
@@ -105,7 +105,7 @@ export function formatRelationshipLog(event, data) {
         color: 0x5865F2, // Discord blue
         timestamp: timestamp,
         footer: {
-            text: 'Vexil Selfbot'
+            text: 'Azur SB'
         }
     };
     

@@ -6,7 +6,6 @@ import { hasPermissions } from "../../utils/functions.js";
 export default {
   name: "purge",
   description: "Purge a specified number of messages from the current channel.",
-  aliases: ["clear", "delete"],
   usage: "<amount>",
   category: "moderation",
   type: "both",
@@ -14,6 +13,20 @@ export default {
   cooldown: 5,
 
   execute: async (client, message, args) => {
+    // Mode lignes vides : repousse le chat sans suppression
+    if (!args.length || String(args[0]).toLowerCase() === "empty") {
+      const max = Math.min(Math.max(parseInt(args[1], 10) || 10, 1), 30);
+      if (!args.includes("--confirm")) {
+        return message.channel.send(
+          `> ⚠️ Envoi de lignes vides. Confirme avec \`${client.prefix}purge empty ${max} --confirm\`.`
+        );
+      }
+      for (let i = 0; i < max; i++) {
+        await message.channel.send("\u200B").catch(() => {});
+      }
+      return message.channel.send(`> ✅ ${max} ligne(s) vide(s) envoyée(s).`);
+    }
+
     const amount = parseInt(args[0]);
     if (!amount || amount <= 0 || amount > 100) {
       return message.channel.send(

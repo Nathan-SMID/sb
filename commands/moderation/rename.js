@@ -3,7 +3,7 @@ import { log } from '../../utils/functions.js';
 export default {
     name: 'rename',
     description: 'Change a member\'s nickname',
-    aliases: ['nick', 'nickname', 'setnick'],
+    aliases: ['nickname'],
     usage: 'rename <@member> [nickname]',
     category: 'moderation',
     type: 'server_only',

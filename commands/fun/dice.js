@@ -1,6 +1,6 @@
 export default {
   name: "dice",
-  aliases: ["roll", "rolldice"],
+  aliases: ["rolldice"],
   description: "Roll a dice with custom number of sides",
   usage: "dice [sides]",
   category: "fun",

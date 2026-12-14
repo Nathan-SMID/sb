@@ -1,4 +1,4 @@
-# 📱 Running Vexil Selfbot on Android (Termux)
+# 📱 Running Azur SB on Android (Termux)
 
 ## ⚠️ **IMPORTANT DISCLAIMER**
 
@@ -106,22 +106,22 @@ pkg install -y nodejs-lts
 
 ---
 
-## 📥 **Step 4: Get Vexil Repository**
+## 📥 **Step 4: Get AZUR SB Repository**
 
 ### **Option 1: Git Clone (Recommended)**
 
 ```bash
 cd ~
 
-git clone https://github.com/faiz4sure/Vexil.git
+git clone https://github.com/faiz4sure/azur-sb.git
 
-cd Vexil
+cd azur-sb
 ```
 
 ### **Option 2: Download ZIP (If git clone fails)**
 
 If `git clone` doesn't work on your Android device:
-1. **Open your mobile browser** and go to: https://github.com/faiz4sure/Vexil
+1. **Open your mobile browser** and go to: https://github.com/faiz4sure/azur-sb
 2. **Tap** the green **"Code"** button at the top
 3. **Select** "Download ZIP"
 4. **Save** the ZIP file to your device
@@ -131,9 +131,9 @@ If `git clone` doesn't work on your Android device:
    # Navigate to where you extracted the files
    cd /sdcard/Download  # or wherever you saved it
    
-   # Move the Vexil folder to Termux home
-   mv Vexil-main ~/Vexil
-   cd ~/Vexil
+   # Move the AZUR SB folder to Termux home
+   mv azur-sb-main ~/azur-sb
+   cd ~/azur-sb
    ```
 
 **Both methods work the same way!** 🎯
@@ -222,7 +222,7 @@ node index.js
 [INFO] Validating Discord token...
 [INFO] Initializing Discord client...
 [SUCCESS] Successfully connected to Discord!
-[SUCCESS] Vexil is ready with X commands
+[SUCCESS] AZUR SB is ready with X commands
 ```
 
 ### **Test Commands:**
@@ -245,13 +245,13 @@ node index.js
 pkg install -y screen
 
 # Start a new screen session
-screen -S vexil
+screen -S azur-sb
 
 # Run the bot inside screen
 node index.js
 
 # Detach from screen: Ctrl + A, then D
-# Reattach later: screen -r vexil
+# Reattach later: screen -r azur-sb
 ```
 
 ### **Using nohup (Alternative):**
@@ -291,7 +291,7 @@ termux-wake-lock
 # Install Termux:Boot from F-Droid
 # Create startup script in ~/.termux/boot/
 mkdir -p ~/.termux/boot
-echo "cd ~/Vexil && node index.js" > ~/.termux/boot/start-bot
+echo "cd ~/azur-sb && node index.js" > ~/.termux/boot/start-bot
 chmod +x ~/.termux/boot/start-bot
 ```
 
@@ -465,7 +465,7 @@ ps aux | grep node
 pkill -f "node index.js"
 
 # Restart bot
-cd ~/Vexil && node index.js
+cd ~/azur-sb && node index.js
 ```
 
 ---
@@ -497,7 +497,7 @@ export DISCORD_TOKEN="your_token_here"
 ### **Need Help?**
 
 - **Discord Server**: https://discord.gg/b3hZG4R7Mf
-- **GitHub Issues**: https://github.com/faiz4sure/Vexil/issues
+- **GitHub Issues**: https://github.com/faiz4sure/azur-sb/issues
 - **Developers**: `faiz4sure` or `marcel4real`
 
 ### **Before Asking for Help:**

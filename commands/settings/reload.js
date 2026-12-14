@@ -12,7 +12,7 @@ export default {
   name: "reload",
   description:
     "Completely reload the selfbot by cleaning up tasks, clearing caches, and reloading all modules",
-  aliases: ["refresh", "restart", "reloadall"],
+  aliases: ["refresh", "reloadall"],
   usage: "reload",
   category: "settings",
   type: "both",

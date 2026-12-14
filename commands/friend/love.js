@@ -1,0 +1,2 @@
+import { api, sleep, TYPES, relations, byType, cleanId, validId, resolveUser } from "../../utils/FriendKit.js";
+export default { name:"love", description:"Pourcentage d'amour", usage:"love <@user>", category:"friend", cooldown:2, async execute(client,message){ const u=message.mentions.users.first(); if(!u) return message.channel.send("> Mentionne un utilisateur."); const pct=Math.floor(Math.random()*101); const bar="█".repeat(Math.round(pct/10))+"░".repeat(10-Math.round(pct/10)); return message.channel.send("> 💖 "+message.author+" + "+u+" = **"+pct+"%** `"+bar+"`"); } };

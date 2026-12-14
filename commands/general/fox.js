@@ -1,14 +1,13 @@
 import { log } from '../../utils/functions.js';
-import axios from 'axios'; 
+import axios from 'axios';
 
 export default {
     name: 'fox',
     description: 'Get a random fox picture.',
-    aliases: ['foxpic'],
     usage: '',
     category: 'general',
     type: 'both',
-    permissions: ['SendMessages', 'AttachFiles'], 
+    permissions: ['SendMessages', 'AttachFiles'],
     cooldown: 5,
 
     execute: async (client, message, args) => {

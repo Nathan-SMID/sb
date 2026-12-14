@@ -19,6 +19,11 @@
 import chalk from "chalk";
 import { log } from "../utils/functions.js";
 import RpcManager from "../utils/RpcManager.js";
+import { startAllRotations } from "../utils/RpcPresets.js";
+import { startAutobump, startAutostats } from "../utils/ServerKit.js";
+import { startSelfAutomation } from "../utils/SelfKit.js";
+import { startAutoSend } from "../utils/AutoSend.js";
+import { startUtilityAutomation } from "../utils/ToolKit.js";
 import { RichPresence } from "@lng2004/discord.js-selfbot-v13";
 import { fileURLToPath } from "url";
 import path from "path";
@@ -103,6 +108,29 @@ export default {
       
       // Attach RPC manager to client for command access
       client.rpcManager = RpcManager;
+
+      // Resume saved RPC rotations after restart
+      try {
+        startAllRotations(client);
+      } catch (rotationError) {
+        log(`Error resuming RPC rotations: ${rotationError.message}`, "warn");
+      }
+
+      // Resume autobump and autostat schedules after restart
+      try {
+        startAutobump(client);
+        startAutostats(client);
+      } catch (scheduleError) {
+        log(`Error resuming server schedules: ${scheduleError.message}`, "warn");
+      }
+
+      // Resume personal automation (status, guild and tag rotations)
+      try {
+        startSelfAutomation(client);
+      } catch (automationError) {
+        log(`Error resuming self automation: ${automationError.message}`, "warn");
+      }
+      try { startUtilityAutomation(client); } catch (e) { log("utility: " + e.message, "warn"); }
       
       // Log asset information if debug mode is enabled
       if (client.config.debug_mode && client.config.debug_mode.enabled) {
@@ -208,6 +236,8 @@ export default {
       }
     }
 
-    log(`Vexil is ready with ${client.commands.size} commands`, "success");
+    try { startAutoSend(client); } catch (e) { log("autosend: " + e.message, "warn"); }
+
+    log(`AZUR SB is ready with ${client.commands.size} commands`, "success");
   },
 };

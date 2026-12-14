@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"unnick", description:"Réinitialiser un pseudo", usage:"unnick <@user>", category:"mod", cooldown:3, async execute(client,message,args){ const m=resolveMember(message,args[0]); if(!m) return message.channel.send("> Mentionne un membre."); try{ await m.setNickname(null); return message.channel.send("> ✅ Pseudo reset."); }catch(e){ return message.channel.send("> ❌ "+e.message); } } };

@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"deban", description:"Débannir un utilisateur", usage:"deban <id>", category:"mod", cooldown:5, async execute(client,message,args){ const id=args[0]; if(!id) return message.channel.send("> Usage: deban <id>"); try { await message.guild.members.unban(id); return message.channel.send("> ✅ Débanni."); } catch(e){ return message.channel.send("> ❌ "+e.message); } } };

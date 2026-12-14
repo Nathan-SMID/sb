@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"nick", description:"Changer un pseudo", usage:"nick <@user> <pseudo>", category:"mod", cooldown:3, async execute(client,message,args){ const m=resolveMember(message,args[0]); const name=args.slice(1).join(" "); if(!m||!name) return message.channel.send("> Usage: nick <@user> <pseudo>"); try{ await m.setNickname(name); return message.channel.send("> ✅ Pseudo changé."); }catch(e){ return message.channel.send("> ❌ "+e.message); } } };

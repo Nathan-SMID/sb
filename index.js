@@ -1,5 +1,5 @@
 /**
- * VEXIL SELFBOT - Main Entry Point
+ * Azur SB - Main Entry Point
  *
  * A powerful Discord selfbot with comprehensive features including:
  * - Command handling with cooldowns and permissions
@@ -55,7 +55,7 @@ function displayBanner() {
     const coolGradient = gradient(["#00FFFF", "#0099FF", "#0033FF", "#0000FF"]);
 
     // Generate ASCII art text using figlet library
-    const asciiArt = figlet.textSync("Vexil", {
+    const asciiArt = figlet.textSync("AZUR SB", {
       font: "Standard", // Use standard figlet font
       horizontalLayout: "default", // Default horizontal spacing
       verticalLayout: "default", // Default vertical spacing
@@ -79,7 +79,7 @@ function displayBanner() {
     // Fallback to simple banner if figlet library fails
     console.log("\n");
     console.log(chalk.cyan("=".repeat(50)));
-    console.log(chalk.cyan("                     VEXIL SELFBOT"));
+    console.log(chalk.cyan("                     Azur SB"));
     console.log(chalk.cyan("=".repeat(50)));
     console.log("\n");
   }
@@ -448,7 +448,7 @@ async function initializeSelfbot() {
  * This is where everything begins. The initializeSelfbot function
  * handles all the complex startup logic with proper error handling.
  */
-log("Starting Vexil Selfbot...", "info");
+log("Starting Azur SB...", "info");
 initializeSelfbot().catch((error) => {
   // Final catch-all error handler
   console.error(chalk.red("\n[FATAL ERROR] Selfbot failed to start:"));

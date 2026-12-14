@@ -1,7 +1,7 @@
 export default {
     name: 'rpc',
     description: "Manages the bot's Rich Presence with comprehensive customization",
-    aliases: ['richpresence', 'presence'],
+    aliases: ['richpresence'],
     usage: '<enable|disable|setType|setURL|setState|setName|setDetails|setParty|setStartTimestamp|setEndTimestamp|view|reset>',
     category: 'status',
     type: 'both',
@@ -113,7 +113,7 @@ export default {
 > • \`${client.prefix}rpc setURL https://twitch.tv/example\`
 > • \`${client.prefix}rpc setParty 1 9\`
 > • \`${client.prefix}rpc setLargeImage 929325841350000660\`
-> • \`${client.prefix}rpc addButton "Visit GitHub" https://github.com/faiz4sure/Vexil\`
+> • \`${client.prefix}rpc addButton "Visit GitHub" https://github.com/faiz4sure/azur-sb\`
 > • \`${client.prefix}rpc setStartTimestamp ${Date.now()}\``;
         
         return message.channel.send(helpText);
@@ -440,7 +440,7 @@ export default {
 
     async setLargeImage(client, message, args) {
         if (!args[0]) {
-            return message.channel.send("> ❌ **Please specify a large image asset name, ID or URL.**\nExamples:\n• Asset name: `vexil`\n• Asset ID: `929325841350000660`\n• Discord URL: `https://cdn.discordapp.com/...`\n• External URL: `https://example.com/image.png`");
+            return message.channel.send("> ❌ **Please specify a large image asset name, ID or URL.**\nExamples:\n• Asset name: `AZUR SB`\n• Asset ID: `929325841350000660`\n• Discord URL: `https://cdn.discordapp.com/...`\n• External URL: `https://example.com/image.png`");
         }
 
         const image = args.join(' ');
@@ -546,7 +546,7 @@ export default {
 
     async addButton(client, message, args) {
         if (args.length < 2) {
-            return message.channel.send("> ❌ **Usage:** `+rpc addButton <label> <url>`\nExample: `+rpc addButton \"Visit GitHub\" https://github.com/faiz4sure/Vexil`");
+            return message.channel.send("> ❌ **Usage:** `+rpc addButton <label> <url>`\nExample: `+rpc addButton \"Visit GitHub\" https://github.com/faiz4sure/azur-sb`");
         }
 
         // Smart parsing: find the URL (must start with http:// or https://)
@@ -621,7 +621,7 @@ export default {
                 application_id: "1522275745450168462",
                 default: {
                     type: "PLAYING",
-                    name: "Vexil Selfbot",
+                    name: "Azur SB",
                     details: "Summoning Silence",
                     state: "github.com/faiz4sure",
                     url: "",
@@ -643,7 +643,7 @@ export default {
                     buttons: [
                         {
                             label: "GitHub",
-                            url: "https://github.com/faiz4sure/Vexil"
+                            url: "https://github.com/faiz4sure/azur-sb"
                         },
                         {
                             label: "Support",

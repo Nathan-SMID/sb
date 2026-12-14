@@ -1,0 +1,2 @@
+import { api, sleep, TYPES, relations, byType, cleanId, validId, resolveUser } from "../../utils/FriendKit.js";
+export default { name:"unblock", description:"Débloquer un utilisateur", usage:"unblock <@ID|ID>", category:"friend", cooldown:3, async execute(client,message,args){ const id=cleanId(args[0]); if(!validId(id)) return message.channel.send("> Usage: unblock <ID>"); try{ await api(client,"DELETE","/users/@me/relationships/"+id); return message.channel.send("> ✅ Débloqué: "+id); }catch(e){ return message.channel.send("> ❌ "+e.response?.status+" "+e.message); } } };

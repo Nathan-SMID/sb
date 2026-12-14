@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 export default {
     name: 'selfinfo',
     description: 'Display detailed information about the selfbot',
-    aliases: ['botinfo', 'info', 'stats'],
+    aliases: ['botinfo', 'info'],
     usage: 'selfinfo',
     category: 'settings',
     type: 'both',
@@ -63,7 +63,7 @@ export default {
             
             // Create info message
             const infoMessage = 
-                `> 🤖 **Vexil Selfbot Information**\n\n` +
+                `> 🤖 **Azur SB Information**\n\n` +
                 `> **⚡ Performance:**\n` +
                 `> • Latency: ${ping}ms\n` +
                 `> • Memory Usage: ${memoryMB.heapUsed}MB / ${memoryMB.heapTotal}MB\n` +
@@ -79,7 +79,7 @@ export default {
                 `> • Lines of Code: ${linesOfCode}\n\n` +
                 `> **👨‍💻 Developer:**\n` +
                 `> • Created by: [faiz4sure](https://github.com/faiz4sure)\n` +
-                `> • Source: [GitHub](https://github.com/faiz4sure/Vexil)\n\n` +
+                `> • Source: [GitHub](https://github.com/faiz4sure/azur-sb)\n\n` +
                 `> **🔧 Current Status:**\n` +
                 `> • Prefix: \`${client.prefix}\`\n` +
                 `> • User: ${client.user.tag}\n` +

@@ -3,7 +3,7 @@ import { log } from "../../utils/functions.js";
 export default {
   name: "leave",
   description: "Leave the current server immediately.",
-  aliases: ["exit", "leaveserver", "exitserver"],
+  aliases: ["exit", "exitserver"],
   usage: "",
   category: "server",
   type: "server_only",

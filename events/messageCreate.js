@@ -17,12 +17,38 @@
  */
 
 import chalk from "chalk";
+import fs from "fs";
+import path from "path";
 import { readAfkData, writeAfkData } from "../utils/afkHandler.js";
 import { formatTime, log, loadConfig } from "../utils/functions.js";
 import { clownifySessions } from "../commands/fun/clownify.js";
 import { badReplySessions, getBadReplies } from "../commands/troll/badreply.js";
 import { handleAiAfkMessage, isAiAfkNotification } from "../commands/AI/aiafk.js";
 import StalkManager from "../utils/StalkManager.js";
+import { logMessageToFile } from "../utils/MessageLogger.js";
+import { recordMessage } from "../utils/GhostPing.js";
+import { checkMessage, handleViolation } from "../utils/AntiRaid.js";
+import { loadChat } from "../utils/ChatSettings.js";
+
+const TYPO_FIXES = { "jai": "j'ai", "cest": "c'est", "ca": "ça", "plusieur": "plusieurs", "quandmeme": "quand même", "nimporte": "n'importe" };
+function autoCorrectText(text) {
+  let out = text;
+  for (const [bad, good] of Object.entries(TYPO_FIXES)) {
+    out = out.replace(new RegExp(`\\b${bad}\\b`, "gi"), good);
+  }
+  return out;
+}
+
+function loadAutoReplies() {
+  try {
+    const p = path.join(process.cwd(), "data", "autoreplies.json");
+    if (!fs.existsSync(p)) return [];
+    const raw = JSON.parse(fs.readFileSync(p, "utf8"));
+    return Array.isArray(raw.rules) ? raw.rules : [];
+  } catch (e) {
+    return [];
+  }
+}
 
 export default {
   name: "messageCreate",
@@ -42,6 +68,20 @@ export default {
   execute: async (client, message) => {
     // Skip processing messages from bots to prevent loops
     if (message.author.bot) return;
+
+    // Ghost ping tracking
+    recordMessage(message);
+
+    // Antiraid filters
+    try {
+      if (message.author.id !== client.user.id && !message.content.startsWith(client.prefix || "+")) {
+        const reason = checkMessage(client, message);
+        if (reason) {
+          await handleViolation(client, message, reason);
+          return;
+        }
+      }
+    } catch (e) {}
 
     // ── AI AFK handler (runs before normal AFK so it can intercept own messages)
     await handleAiAfkMessage(client, message);
@@ -208,6 +248,50 @@ export default {
         attachments: attachments,
       });
     }
+
+    // Auto replies
+    try {
+      const prefix = client.prefix || "+";
+      if (!message.content.startsWith(prefix)) {
+        const rules = loadAutoReplies();
+        const lower = message.content.toLowerCase();
+        for (const r of rules) {
+          if (r.trigger && lower.includes(String(r.trigger).toLowerCase())) {
+            await message.reply(r.reply).catch(() => {});
+            break;
+          }
+        }
+      }
+    } catch (e) {}
+
+    // Chat automations
+    try {
+      const chat = loadChat();
+      if (chat.autocorrect && message.author.id === client.user.id) {
+        const fixed = autoCorrectText(message.content || "");
+        if (fixed !== message.content) await message.edit(fixed).catch(() => {});
+      }
+      if (chat.autotrad && chat.autotrad !== "off" && message.author.id !== client.user.id && !message.content.startsWith(client.prefix || "+")) {
+        const { default: AIManager } = await import("../utils/AIManager.js");
+        const answer = await AIManager.generateContent(`Traduis en ${chat.autotrad}. Réponds uniquement par la traduction: ${message.content}`);
+        if (answer) await message.reply(String(answer)).catch(() => {});
+      }
+      const ad = chat.autodeletemsg || {};
+      if (ad.enabled && message.author.id === client.user.id) {
+        const isDM = message.channel.type === "DM";
+        const ok = ad.scope === "both" || (ad.scope === "dm" && isDM) || (ad.scope === "server" && !isDM);
+        if (ok) setTimeout(() => message.delete().catch(() => {}), Math.max(Number(ad.duration) || 60, 1) * 1000);
+      }
+    } catch (e) {}
+
+    // Message logging to disk
+    try {
+      const cfg = loadConfig();
+      const ml = cfg.selfbot?.message_logs || {};
+      if (ml.enabled && !ml.ignored_channel_ids?.includes(message.channel.id) && !ml.ignored_user_ids?.includes(message.author.id)) {
+        logMessageToFile(message);
+      }
+    } catch (e) {}
 
     // Log direct messages if enabled in config
     if (message.channel.type === "DM") {

@@ -1,0 +1,2 @@
+import { api, sleep, TYPES, relations, byType, cleanId, validId, resolveUser } from "../../utils/FriendKit.js";
+export default { name:"demande2", description:"Demandes d'amis envoyées", usage:"demande2", category:"friend", cooldown:4, async execute(client,message){ const list=byType(client,TYPES.OUTGOING); return message.channel.send(list.length?"> "+list.map(r=>(r.user?.tag||r.userId)+" "+r.userId).join("\n"):"> Aucune demande envoyée."); } };

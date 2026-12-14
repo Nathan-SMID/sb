@@ -238,9 +238,9 @@ export default {
     try {
       const payload = {
         content: content,
-        username: "Vexil Webhook Spam",
+        username: "Azur SB Webhook Spam",
         avatar_url:
-          "https://cdn.discordapp.com/attachments/1234567890/vexil-avatar.png", // Optional
+          "https://cdn.discordapp.com/attachments/1234567890/azur-sb-avatar.png", // Optional
       };
 
       const response = await axios.post(webhookUrl, payload, {

@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"unhide", description:"Rendre un salon visible", usage:"unhide [channel_id]", category:"mod", cooldown:3, async execute(client,message,args){ const ch=resolveChannel(message,args[0]); try{ await ch.permissionOverwrites.edit(message.guild.id,{VIEW_CHANNEL:null}); return message.channel.send("> ✅ Visible."); }catch(e){ return message.channel.send("> ❌ "+e.message); } } };

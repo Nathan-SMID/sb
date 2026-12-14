@@ -5,7 +5,7 @@ import RateLimitManager from "../../utils/RateLimitManager.js";
 export default {
   name: "spam",
   description: "Spam a message in the current channel",
-  aliases: ["spammer", "flood"],
+  aliases: ["spammer"],
   usage: "<count> <message>",
   category: "troll",
   type: "both",

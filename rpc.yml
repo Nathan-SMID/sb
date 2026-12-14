@@ -1,5 +1,5 @@
 # ====================================================================
-# 🎨 VEXIL RICH PRESENCE CONFIGURATION
+# 🎨 AZUR SB RICH PRESENCE CONFIGURATION
 # ====================================================================
 # This file controls your Discord Rich Presence (custom status)
 #
@@ -30,7 +30,7 @@ rpc:
 
     # Main activity name (what shows as "Playing ...")
     # 📝 Examples: "My Custom Game", "Spotify", "YouTube"
-    name: "Vexil Selfbot"
+    name: "Azur SB"
 
     # Activity details (smaller text)
     # 📝 Examples: "Level 50 Warrior", "Chill Vibes Playlist"
@@ -61,8 +61,8 @@ rpc:
     # 2. Direct asset IDs: "929325841350000660"
     # 3. External URLs: "https://i.imgur.com/abc.png"
     assets:
-      large_image: "vexil" # Large image (512x512px recommended)
-      large_text: "Vexil Selfbot" # Hover text for large image
+      large_image: "AZUR SB" # Large image (512x512px recommended)
+      large_text: "Azur SB" # Hover text for large image
       small_image: "thunder" # Small image (128x128px recommended)
       small_text: "github.com/faiz4sure" # Hover text for small image
 
@@ -70,6 +70,6 @@ rpc:
     # 📝 Each button needs: label + URL
     buttons:
     - label: "GitHub"
-      url: "https://github.com/faiz4sure/Vexil"
+      url: "https://github.com/faiz4sure/azur-sb"
     - label: "Support"
       url: "https://discord.gg/b3hZG4R7Mf"

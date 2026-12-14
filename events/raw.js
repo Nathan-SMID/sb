@@ -15,7 +15,9 @@
  * @author faiz4sure
  */
 
-import { log } from "../utils/functions.js";
+import { log, loadConfig } from "../utils/functions.js";
+import { loadState } from "../utils/AntiRaid.js";
+import { api } from "../utils/FriendKit.js";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -46,6 +48,36 @@ export default {
    *              monitoring Discord API changes and debugging issues.
    */
   execute: async (client, packet) => {
+    // Anti-group: quitte les nouveaux groupes privés
+    try {
+      if (packet.t === "CHANNEL_CREATE" && packet.d?.type === 3) {
+        const file = path.join(process.cwd(), "data", "antigroup.json");
+        if (fs.existsSync(file)) {
+          const cfg = JSON.parse(fs.readFileSync(file, "utf8") || "{}");
+          if (cfg.enabled) {
+            const ch = await client.channels.fetch(packet.d.id).catch(() => null);
+            if (ch?.send) await ch.send(cfg.text || "Je ne rejoins pas de groupes.").catch(() => {});
+            await api(client, "DELETE", "/channels/" + packet.d.id).catch(() => {});
+            log(`[ANTIGROUP] Left group ${packet.d.id}`, "warn");
+          }
+        }
+      }
+    } catch (e) {}
+
+    // Webhook monitoring (antiraid)
+    try {
+      const state = loadState();
+      if (state.antiwebhook && ["WEBHOOKS_UPDATE", "WEBHOOK_CREATE", "WEBHOOK_UPDATE", "WEBHOOK_DELETE"].includes(packet.t)) {
+        log(`[ANTIRAID] webhook event: ${packet.t}`, "warn");
+        const cfg = loadConfig();
+        const id = cfg.selfbot?.antiraid_dm;
+        if (id) {
+          const user = await client.users.fetch(id);
+          await user.send(`[ANTIRAID] Événement webhook: ${packet.t}`);
+        }
+      }
+    } catch (e) {}
+
     // Only process raw events when debug mode is explicitly enabled
     if (client.config.debug_mode && client.config.debug_mode.enabled) {
       // Define relationship and presence events we want to monitor

@@ -1,5 +1,7 @@
-import { log } from "../utils/functions.js";
+import { log, loadConfig } from "../utils/functions.js";
 import StalkManager from "../utils/StalkManager.js";
+import { checkDeleted } from "../utils/GhostPing.js";
+import { loadChat } from "../utils/ChatSettings.js";
 
 export default {
   name: "messageDelete",
@@ -96,6 +98,26 @@ export default {
       if (channelCache.length > 10) {
         channelCache.pop();
       }
+
+      // Antisnipe
+      try {
+        const chat = loadChat();
+        if (chat.antisnipe?.enabled && message.author.id !== client.user.id) {
+          await message.channel.send(chat.antisnipe.text || "Message supprimé.").catch(() => {});
+        }
+      } catch (e) {}
+
+      // Ghost ping detection
+      try {
+        const record = checkDeleted(message.id);
+        const cfg = loadConfig();
+        if (record && cfg.selfbot?.ghost_ping_log !== false) {
+          log(`[GHOST PING] ${record.authorTag} in #${message.channel.name}: ${record.mentions.join(", ")} :: ${record.content}`, "warn");
+          if (cfg.selfbot?.ghost_ping_dm) {
+            await client.users.fetch(cfg.selfbot.ghost_ping_dm).then(u => u.send(`Ghost ping de ${record.authorTag} dans #${message.channel.name}: ${record.content}`)).catch(() => {});
+          }
+        }
+      } catch (e) {}
 
       // Handle stalk logging for message deleted
       if (StalkManager.isStalking(message.author.id)) {

@@ -4,7 +4,7 @@ import axios from 'axios';
 export default {
     name: 'bird',
     description: 'Get a random bird picture.',
-    aliases: ['birb', 'birdpic'],
+    aliases: ['birdpic'],
     usage: '',
     category: 'general',
     type: 'both',

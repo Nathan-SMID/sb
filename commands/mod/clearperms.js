@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"clearperms", description:"Retirer les rôles d'un membre", usage:"clearperms <@user>", category:"mod", cooldown:5, async execute(client,message,args){ const m=resolveMember(message,args[0]); if(!m) return message.channel.send("> Mentionne un membre."); const roles=[...m.roles.cache.filter(r=>r.id!==message.guild.id).values()]; const n=await bulk(roles,r=>m.roles.remove(r)); return message.channel.send("> ✅ "+n+" rôle(s) retiré(s)."); } };

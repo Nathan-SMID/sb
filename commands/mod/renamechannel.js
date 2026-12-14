@@ -1,0 +1,2 @@
+import { confirmMass, bulk, resolveMember, resolveRole, resolveChannel } from "../../utils/ModKit.js";
+export default { name:"renamechannel", description:"Renommer un salon", usage:"renamechannel <ID> <nom>", category:"mod", cooldown:3, async execute(client,message,args){ const c=message.guild.channels.cache.get(args[0]); const name=args.slice(1).join(" "); if(!c||!name) return message.channel.send("> Usage: renamechannel <ID> <nom>"); try{ await c.setName(name); return message.channel.send("> ✅ Renommé."); }catch(e){ return message.channel.send("> ❌ "+e.message); } } };

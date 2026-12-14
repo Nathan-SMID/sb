@@ -4,7 +4,7 @@ import axios from 'axios'; // Added axios import
 export default {
     name: 'iplookup',
     description: 'Get detailed information about an IP address.',
-    aliases: ['ipinfo', 'ip'],
+    aliases: ['ipinfo'],
     usage: '<ip>',
     category: 'misc',
     type: 'both',

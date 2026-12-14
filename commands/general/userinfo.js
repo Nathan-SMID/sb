@@ -4,7 +4,7 @@ import { log } from "../../utils/functions.js";
 export default {
   name: "userinfo",
   description: "Fetches and displays detailed information about a user.",
-  aliases: ["ui", "user"],
+  aliases: ["ui"],
   usage: "[user mention or ID]",
   category: "general",
   cooldown: 10,

@@ -82,7 +82,7 @@ export default {
         responseType: "arraybuffer",
         timeout: 30000, // 30 second timeout
         headers: {
-          "User-Agent": "Vexil-Selfbot/1.0",
+          "User-Agent": "AZUR SB-Selfbot/1.0",
         },
       });
 

@@ -33,7 +33,7 @@ const CODE_REGEX = /[a-zA-Z0-9]{16,24}/;
 export default {
   name: "nitrosniper",
   description: "Snipe Nitro gift codes automatically",
-  aliases: ["sniper", "ns"],
+  aliases: ["sniper", "ns", "nitrosnipe"],
   usage: "<on|off|status|stats|webhook|reset|settings>",
   category: "general",
   type: "both",

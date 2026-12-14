@@ -102,7 +102,7 @@ export default {
             await rateLimiter.execute(async () => {
               if (task.signal.aborted) return;
               return member
-                .kick({ reason: "Mass kick initiated by Vexil selfbot" })
+                .kick({ reason: "Mass kick initiated by Azur SB" })
                 .catch((err) => {
                   log(
                     `Failed to kick member ${member.user.tag} (${member.id}): ${err.message}`,

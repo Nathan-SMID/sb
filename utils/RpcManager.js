@@ -196,7 +196,7 @@ export class RpcManager {
       const rpc = new RichPresence(client)
         .setApplicationId(applicationId)
         .setType(this.getActivityType(rpcData.type || 'PLAYING'))
-        .setName(rpcData.name || 'Vexil Selfbot')
+        .setName(rpcData.name || 'Azur SB')
         .setDetails(rpcData.details || '')
         .setState(rpcData.state || '');
 
@@ -347,7 +347,7 @@ export class RpcManager {
         application_id: '1522275745450168462',
         default: {
           type: 'PLAYING',
-          name: 'Vexil Selfbot',
+          name: 'Azur SB',
           details: 'Summoning Silence',
           state: 'github.com/faiz4sure',
           url: '',
@@ -361,15 +361,15 @@ export class RpcManager {
             end: null
           },
           assets: {
-            large_image: 'vexil',
-            large_text: 'Vexil Selfbot',
+            large_image: 'AZUR SB',
+            large_text: 'Azur SB',
             small_image: 'thunder',
             small_text: 'github.com/faiz4sure'
           },
           buttons: [
             {
               label: 'GitHub',
-              url: 'https://github.com/faiz4sure/Vexil'
+              url: 'https://github.com/faiz4sure/azur-sb'
             },
             {
               label: 'Support',

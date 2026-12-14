@@ -13,10 +13,10 @@ export default {
   async execute(client, message, args) {
     try {
       const supportMessage = [
-        "> ## 🛠️ **Vexil Selfbot Support**",
+        "> ## 🛠️ **Azur SB Support**",
         "> ",
         "> ### 📋 **GitHub Repository**",
-        "> **Issues & Bug Reports:** https://github.com/faiz4sure/Vexil",
+        "> **Issues & Bug Reports:** https://github.com/faiz4sure/azur-sb",
         "> Report bugs, request features, or contribute to the project",
         "> ",
         "> ### 💬 **Support Server**",

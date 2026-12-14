@@ -8,6 +8,17 @@ export default {
     permissions: ['SendMessages'],
     cooldown: 3,
     async execute(client, message, args) {
+        if ((args[0] || '').toLowerCase() === 'add') {
+            const id = String(args[1] || '').replace(/[<@!>]/g, '');
+            if (!/^\d{15,20}$/.test(id)) return message.channel.send('> Usage: avatar add <ID>');
+            try {
+                const u = await client.users.fetch(id);
+                const url = u.displayAvatarURL({ dynamic: true, size: 1024 });
+                return message.channel.send(`> **${u.tag}**\n${url}`);
+            } catch (e) {
+                return message.channel.send('> ❌ Utilisateur introuvable.');
+            }
+        }
         let target = message.author; // Default to message author
         let avatarURL = null;
         let avatarName = "Your";

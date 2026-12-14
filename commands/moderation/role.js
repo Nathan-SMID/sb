@@ -3,7 +3,7 @@ import { log } from '../../utils/functions.js';
 export default {
     name: 'role',
     description: 'Add or remove a role from a user.',
-    aliases: ['giverole', 'removerole', 'rolemod'],
+    aliases: ['giverole', 'rolemod'],
     usage: '{prefix}role <add/remove> <@user> <role/ID>',
     category: 'moderation',
     type: 'server_only',

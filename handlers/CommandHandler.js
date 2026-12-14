@@ -9,6 +9,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import chalk from "chalk";
 import { log, parseArgs, formatTime, loadAllowedUsers } from "../utils/functions.js";
+import { getSelfConfig, secondaryPrefix, bumpStat } from "../utils/SelfKit.js";
 
 // Get current file path for ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -54,21 +55,41 @@ export async function loadCommands(client) {
     client.on("messageCreate", async (message) => {
       if (message.author.bot) return;
 
-      const hasPrefix = message.content.startsWith(client.prefix);
+      const second = secondaryPrefix();
+      const primaryHit = message.content.startsWith(client.prefix);
+      const secondHit = !!second && !primaryHit && message.content.startsWith(second);
+      const hasPrefix = primaryHit || secondHit;
       if (!client.noprefix && !hasPrefix) return;
 
 
       const allowedUsers = loadAllowedUsers();
       if (message.author.id !== client.user.id && !allowedUsers.includes(message.author.id)) return;
 
-      let content = hasPrefix ? message.content.slice(client.prefix.length).trim() : message.content.trim();
+      let content = hasPrefix ? message.content.slice(secondHit ? second.length : client.prefix.length).trim() : message.content.trim();
       const args = parseArgs(content);
       if (args.length === 0) return;
       
-      const commandName = args.shift().toLowerCase();
-      const command = client.commands.get(commandName) || [...client.commands.values()].find(cmd => cmd.aliases && cmd.aliases.includes(commandName));
+      let commandName = args.shift().toLowerCase();
+      const selfConfig = getSelfConfig();
+      if (selfConfig.aliases?.[commandName]) commandName = String(selfConfig.aliases[commandName]).toLowerCase();
+      let command = client.commands.get(commandName) || [...client.commands.values()].find(cmd => cmd.aliases && cmd.aliases.includes(commandName));
 
+      if (!command && selfConfig.customcmds?.[commandName]) {
+        await message.channel.send(String(selfConfig.customcmds[commandName]));
+        return;
+      }
       if (!command) return;
+      try {
+        const { loadTroll } = await import("../utils/TrollKit.js");
+        const troll = loadTroll();
+        if (troll?.boude?.enabled && command.name !== "boude") {
+          if (!troll.boude.until || troll.boude.until > Date.now()) {
+            await message.channel.send("> 😶 Je boude, pas de commandes.").catch(() => {});
+            return;
+          }
+        }
+      } catch (e) {}
+      try { bumpStat(command.name); } catch (e) {}
 
     
       if (command.ownerOnly && message.author.id !== client.user.id) return;

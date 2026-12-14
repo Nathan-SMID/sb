@@ -1,0 +1,2 @@
+import { api, sleep, TYPES, relations, byType, cleanId, validId, resolveUser } from "../../utils/FriendKit.js";
+export default { name:"friendlist", description:"Liste des amis", usage:"friendlist", category:"friend", cooldown:5, async execute(client,message){ const list=byType(client,TYPES.FRIEND); return message.channel.send("> "+list.length+" ami(s)\n"+list.slice(0,40).map(r=>"• "+(r.user?.tag||r.userId)).join("\n")); } };
