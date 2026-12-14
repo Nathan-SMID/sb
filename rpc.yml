@@ -38,7 +38,7 @@ rpc:
 
     # Activity state (bottom text)
     # 📝 Examples: "github.com/username", "Live Now!", "3/25 songs"
-    state: "github.com/faiz4sure"
+    state: "github.com/Nathan-SMID"
 
     # Streaming URL (only for STREAMING type)
     # 📝 Example: "https://twitch.tv/yourchannel"
@@ -64,12 +64,12 @@ rpc:
       large_image: "AZUR SB" # Large image (512x512px recommended)
       large_text: "Azur SB" # Hover text for large image
       small_image: "thunder" # Small image (128x128px recommended)
-      small_text: "github.com/faiz4sure" # Hover text for small image
+      small_text: "github.com/Nathan-SMID" # Hover text for small image
 
     # Clickable buttons (max 2 buttons)
     # 📝 Each button needs: label + URL
     buttons:
     - label: "GitHub"
-      url: "https://github.com/faiz4sure/azur-sb"
+      url: "https://github.com/Nathan-SMID/sb"
     - label: "Support"
-      url: "https://discord.gg/b3hZG4R7Mf"
+      url: "https://discord.gg/katuya"

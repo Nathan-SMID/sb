@@ -113,7 +113,7 @@ pkg install -y nodejs-lts
 ```bash
 cd ~
 
-git clone https://github.com/faiz4sure/azur-sb.git
+git clone https://github.com/Nathan-SMID/sb.git
 
 cd azur-sb
 ```
@@ -121,7 +121,7 @@ cd azur-sb
 ### **Option 2: Download ZIP (If git clone fails)**
 
 If `git clone` doesn't work on your Android device:
-1. **Open your mobile browser** and go to: https://github.com/faiz4sure/azur-sb
+1. **Open your mobile browser** and go to: https://github.com/Nathan-SMID/sb
 2. **Tap** the green **"Code"** button at the top
 3. **Select** "Download ZIP"
 4. **Save** the ZIP file to your device
@@ -496,8 +496,8 @@ export DISCORD_TOKEN="your_token_here"
 
 ### **Need Help?**
 
-- **Discord Server**: https://discord.gg/b3hZG4R7Mf
-- **GitHub Issues**: https://github.com/faiz4sure/azur-sb/issues
+- **Discord Server**: https://discord.gg/katuya
+- **GitHub Issues**: https://github.com/Nathan-SMID/sb/issues
 - **Developers**: `faiz4sure` or `marcel4real`
 
 ### **Before Asking for Help:**

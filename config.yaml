@@ -5,7 +5,7 @@
 # Use at your own risk - accounts may be terminated
 #
 # For help getting your token, see: docs/GET_TOKEN.md
-# For support: https://discord.gg/b3hZG4R7Mf
+# For support: https://discord.gg/katuya
 # ====================================================================
 
 # ====================================================================
@@ -122,7 +122,7 @@ client_properties:
 # ====================================================================
 nuke:
   # Message to send when nuking a server
-  nuke_message: "@everyone AZUR SB was here! https://github.com/faiz4sure/azur-sb"
+  nuke_message: "@everyone AZUR SB was here! https://github.com/Nathan-SMID/sb"
 
   # New server name after nuking
   server_name: "AZUR SB owns this server!"

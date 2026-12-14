@@ -264,9 +264,9 @@ selfbot:
 
 ### **Still Having Issues?**
 
-- **Join our support server**: https://discord.gg/b3hZG4R7Mf
+- **Join our support server**: https://discord.gg/katuya
 - **Contact developers**: `faiz4sure` or `marcel4real`
-- **Check GitHub issues**: https://github.com/faiz4sure/azur-sb
+- **Check GitHub issues**: https://github.com/Nathan-SMID/sb
 
 ---
 
@@ -274,8 +274,8 @@ selfbot:
 
 ### **Useful Links:**
 
-- **AZUR SB GitHub**: https://github.com/faiz4sure/azur-sb
-- **Support Server**: https://discord.gg/b3hZG4R7Mf
+- **AZUR SB GitHub**: https://github.com/Nathan-SMID/sb
+- **Support Server**: https://discord.gg/katuya
 - **Discord Developer Portal**: https://discord.com/developers/applications
 
 ### **Alternative Methods:**

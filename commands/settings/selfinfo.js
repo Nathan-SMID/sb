@@ -78,8 +78,8 @@ export default {
                 `> • Events: ${eventCount}\n` +
                 `> • Lines of Code: ${linesOfCode}\n\n` +
                 `> **👨‍💻 Developer:**\n` +
-                `> • Created by: [faiz4sure](https://github.com/faiz4sure)\n` +
-                `> • Source: [GitHub](https://github.com/faiz4sure/azur-sb)\n\n` +
+                `> • Created by: [faiz4sure](https://github.com/Nathan-SMID)\n` +
+                `> • Source: [GitHub](https://github.com/Nathan-SMID/sb)\n\n` +
                 `> **🔧 Current Status:**\n` +
                 `> • Prefix: \`${client.prefix}\`\n` +
                 `> • User: ${client.user.tag}\n` +

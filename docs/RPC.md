@@ -112,7 +112,7 @@ Rich Presence is Discord's feature that lets you display a **custom activity sta
 ### 🎨 **Image Hover Text**
 ```
 +rpc setLargeText "Azur SB v2.0"
-+rpc setSmallText "github.com/faiz4sure"
++rpc setSmallText "github.com/Nathan-SMID"
 ```
 
 ---
@@ -121,8 +121,8 @@ Rich Presence is Discord's feature that lets you display a **custom activity sta
 
 ### 🎯 **Adding Buttons**
 ```
-+rpc addButton "Visit GitHub" https://github.com/faiz4sure/azur-sb
-+rpc addButton "Support Server" https://discord.gg/b3hZG4R7Mf
++rpc addButton "Visit GitHub" https://github.com/Nathan-SMID/sb
++rpc addButton "Support Server" https://discord.gg/katuya
 ```
 
 ### 🗑️ **Managing Buttons**
@@ -204,7 +204,7 @@ rpc:
     type: "PLAYING"
     name: "Azur SB"
     details: "Summoning Silence"
-    state: "github.com/faiz4sure"
+    state: "github.com/Nathan-SMID"
     url: ""
     party:
       current: 1
@@ -217,12 +217,12 @@ rpc:
       large_image: "AZUR SB"
       large_text: "Azur SB"
       small_image: "thunder"
-      small_text: "github.com/faiz4sure"
+      small_text: "github.com/Nathan-SMID"
     buttons:
       - label: "GitHub"
-        url: "https://github.com/faiz4sure/azur-sb"
+        url: "https://github.com/Nathan-SMID/sb"
       - label: "Support"
-        url: "https://discord.gg/b3hZG4R7Mf"
+        url: "https://discord.gg/katuya"
 ```
 
 ---
@@ -306,11 +306,11 @@ rpc:
 
 ### 📚 **Resources:**
 - **Discord Developer Portal:** https://discord.com/developers/applications
-- **AZUR SB Support:** https://discord.gg/b3hZG4R7Mf
+- **AZUR SB Support:** https://discord.gg/katuya
 - **Asset Guidelines:** 512x512px for large, 128x128px for small
 
 ### 💬 **Get Help:**
-- **Join** our support server: https://discord.gg/b3hZG4R7Mf
+- **Join** our support server: https://discord.gg/katuya
 - **Ask** in #support channel
 - **Contact:** `faiz4sure` on Discord
 
@@ -357,6 +357,6 @@ Remember: Your imagination is the limit! Create unique, engaging statuses that r
 
 **Made with ❤️ by the AZUR SB Team**
 
-[Join Our Discord](https://discord.gg/b3hZG4R7Mf) | [GitHub Repository](https://github.com/faiz4sure/azur-sb)
+[Join Our Discord](https://discord.gg/katuya) | [GitHub Repository](https://github.com/Nathan-SMID/sb)
 
 </div>

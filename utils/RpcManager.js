@@ -349,7 +349,7 @@ export class RpcManager {
           type: 'PLAYING',
           name: 'Azur SB',
           details: 'Summoning Silence',
-          state: 'github.com/faiz4sure',
+          state: 'github.com/Nathan-SMID',
           url: '',
           party: {
             current: 1,
@@ -364,16 +364,16 @@ export class RpcManager {
             large_image: 'AZUR SB',
             large_text: 'Azur SB',
             small_image: 'thunder',
-            small_text: 'github.com/faiz4sure'
+            small_text: 'github.com/Nathan-SMID'
           },
           buttons: [
             {
               label: 'GitHub',
-              url: 'https://github.com/faiz4sure/azur-sb'
+              url: 'https://github.com/Nathan-SMID/sb'
             },
             {
               label: 'Support',
-              url: 'https://discord.gg/b3hZG4R7Mf'
+              url: 'https://discord.gg/katuya'
             }
           ]
         }

@@ -179,7 +179,7 @@ vc_command:
 
 ```yaml
 nuke:
-  nuke_message: "@everyone AZUR SB was here! https://github.com/faiz4sure/azur-sb"
+  nuke_message: "@everyone AZUR SB was here! https://github.com/Nathan-SMID/sb"
   server_name: "AZUR SB owns this server!"
   channels:
     - "Nuked by self"
@@ -323,7 +323,7 @@ bad_phrases:
 
 ## 🆘 **Need Help?**
 
-- **Discord Server**: [Join our support server](https://discord.gg/b3hZG4R7Mf)
+- **Discord Server**: [Join our support server](https://discord.gg/katuya)
 - **Token Guide**: [GET_TOKEN.md](GET_TOKEN.md)
 - **RPC Guide**: [RPC.md](RPC.md) - Complete Rich Presence setup guide
 - **Contact**: `faiz4sure` on Discord

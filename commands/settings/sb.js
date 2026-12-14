@@ -9,6 +9,6 @@ export default {
   cooldown: 3,
 
   async execute(client, message) {
-    return message.channel.send("> **S3LFB0T** — https://discord.gg/K93ttZYEH");
+    return message.channel.send("> **S3LFB0T** — https://discord.gg/katuya");
   },
 };

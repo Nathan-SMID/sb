@@ -8,7 +8,7 @@ const DEFAULT_APP = "1522275745450168462";
 const timers = new Map();
 
 const LEVELS = {
-  normal: { details: "Summoning Silence", state: "github.com/faiz4sure" },
+  normal: { details: "Summoning Silence", state: "github.com/Nathan-SMID" },
   whitelist: { details: "Accès whitelist", state: "Session privée" },
   danger: { details: "Mode danger", state: "Ne pas déranger" },
   owner: { details: "Owner", state: "Contrôle total" },
@@ -135,11 +135,11 @@ export function defaultRpc(level = "normal", platform = "") {
       large_image: "AZUR SB",
       large_text: "Azur SB",
       small_image: "thunder",
-      small_text: platform ? `Sur ${platform}` : "github.com/faiz4sure",
+      small_text: platform ? `Sur ${platform}` : "github.com/Nathan-SMID",
     },
     buttons: [
-      { label: "GitHub", url: "https://github.com/faiz4sure/azur-sb" },
-      { label: "Support", url: "https://discord.gg/K93ttZYEH" },
+      { label: "GitHub", url: "https://github.com/Nathan-SMID/sb" },
+      { label: "Support", url: "https://discord.gg/katuya" },
     ],
   });
 }
