@@ -8,3 +8,11 @@ temp/
 .DS_Store
 Thumbs.db
 commands/fun/con.js
+
+# Assets : garder les dossiers visibles, ignorer les photos
+assets/redou/*
+!assets/redou/.gitkeep
+assets/mandin/*
+!assets/mandin/.gitkeep
+assets/stagiaire/*
+!assets/stagiaire/.gitkeep
