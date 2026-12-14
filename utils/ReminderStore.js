@@ -69,8 +69,7 @@ export function formatDelay(ms) {
   const parts = [];
   if (d) parts.push(`${d}j`);
   if (h) parts.push(`${h}h`);
-  if (m) parts.push(`${m}m`);
-  if (!d && !h) parts.push(`${m}m`);
+  if (!d && !h && m) parts.push(`${m}m`);
   if (!d && !h && !m) parts.push(`${s}s`);
   return parts.join(" ");
 }
