@@ -4,11 +4,25 @@ class FakeCollection extends Map {
     for (const [key, value] of this) if (fn(value, key)) out.set(key, value);
     return out;
   }
-  first() {
-    return [...this.values()][0] || null;
+  first(count) {
+    if (count === undefined) return [...this.values()][0] || null;
+    return [...this.values()].slice(0, count);
   }
   map(fn) {
-    return [...this.values()].map(fn);
+    const out = new FakeCollection();
+    for (const [key, value] of this) out.set(key, fn(value, key));
+    return out;
+  }
+  join(separator) {
+    return [...this.values()].join(separator);
+  }
+  sort(fn) {
+    const out = new FakeCollection();
+    for (const [key, value] of [...this.entries()].sort((a, b) => fn(a[1], b[1]))) out.set(key, value);
+    return out;
+  }
+  toArray() {
+    return [...this.values()];
   }
   find(fn) {
     return [...this.values()].find(fn) || null;
@@ -70,6 +84,13 @@ function fakeMessage(id, content, channel, author) {
 export function makeSandbox(client, commandName) {
   const sent = [];
   const selfId = client.user?.id || "0";
+  const now = new Date();
+
+  const permissions = {
+    bitfield: 0n,
+    has: () => true,
+    toArray: () => ["Administrator", "SendMessages"],
+  };
 
   const author = {
     id: selfId,
@@ -77,6 +98,10 @@ export function makeSandbox(client, commandName) {
     username: "selftest",
     tag: "selftest#0000",
     discriminator: "0000",
+    createdAt: now,
+    flags: { bitfield: 0n, toArray: () => [] },
+    displayAvatarURL: () => null,
+    bannerURL: () => null,
     send: noop,
     createDM: noop,
     fetch: noop,
@@ -87,7 +112,25 @@ export function makeSandbox(client, commandName) {
     name: "@everyone",
     position: 0,
     hexColor: "#000000",
+    members: new FakeCollection(),
     permissions: { bitfield: 0n, has: () => true },
+    delete: noop,
+  };
+
+  const member = {
+    id: selfId,
+    user: author,
+    nickname: null,
+    joinedAt: now,
+    premiumSince: null,
+    kickable: true,
+    bannable: true,
+    permissions,
+    roles: { cache: new FakeCollection([["0", everyone]]), highest: { position: 99 } },
+    setNickname: noop,
+    kick: noop,
+    ban: noop,
+    send: noop,
   };
 
   const guild = {
@@ -96,18 +139,21 @@ export function makeSandbox(client, commandName) {
     ownerId: selfId,
     memberCount: 1,
     available: true,
-    createdAt: new Date(),
+    createdAt: now,
+    features: [],
     iconURL: () => null,
     bannerURL: () => null,
     roles: { cache: new FakeCollection([["0", everyone]]), everyone, fetch: noop, create: noop },
     channels: { cache: new FakeCollection(), fetch: noop, create: noop },
-    members: { cache: new FakeCollection(), fetch: noop },
+    members: { cache: new FakeCollection([[selfId, member]]), fetch: noop, unban: noop },
     emojis: { cache: new FakeCollection(), fetch: noop },
     stickers: { cache: new FakeCollection(), fetch: noop },
-    bans: { fetch: noop },
+    bans: { fetch: async () => new FakeCollection() },
     invites: { fetch: noop },
+    fetchWebhooks: async () => new FakeCollection(),
+    setWidgetSettings: noop,
     fetchAuditLogs: async () => ({ entries: new FakeCollection() }),
-    permissionsFor: () => ({ has: () => true }),
+    permissionsFor: () => permissions,
     edit: noop,
     leave: noop,
   };
@@ -120,6 +166,8 @@ export function makeSandbox(client, commandName) {
     nsfw: false,
     position: 0,
     topic: null,
+    createdAt: now,
+    members: new FakeCollection([[selfId, member]]),
     send: async (text) => {
       sent.push(String(text).slice(0, 500));
       return fakeMessage("sent", String(text), channel, author);
@@ -128,9 +176,21 @@ export function makeSandbox(client, commandName) {
     edit: noop,
     delete: noop,
     setName: noop,
+    setTopic: noop,
+    setNSFW: noop,
+    setUserLimit: noop,
+    setRTCRegion: noop,
     setRateLimitPerUser: noop,
-    permissionOverwrites: { edit: noop, create: noop, delete: noop },
-    permissionsFor: () => ({ has: () => true }),
+    clone: async () => channel,
+    fetchWebhooks: async () => new FakeCollection(),
+    bulkDelete: noop,
+    permissionOverwrites: {
+      cache: new FakeCollection(),
+      edit: noop,
+      create: noop,
+      delete: noop,
+    },
+    permissionsFor: () => permissions,
     messages: {
       fetch: async () => new FakeCollection(),
       fetchPinned: async () => new FakeCollection(),
@@ -141,6 +201,10 @@ export function makeSandbox(client, commandName) {
   };
 
   const message = fakeMessage("selftest", `${client.prefix || "!"}${commandName}`, channel, author);
+  message.member = member;
+  message.flags = { bitfield: 0n, toArray: () => [] };
+  message.createdAt = now;
+  message.editedAt = null;
 
   const safeConfig = {
     ...(client.config || {}),
@@ -156,11 +220,23 @@ export function makeSandbox(client, commandName) {
       token: "SELFTEST.INVALID.TOKEN",
       config: safeConfig,
       prefix: client.prefix || "!",
-      user: { ...(client.user || {}), ...author, send: noop, setActivity: noop, setStatus: noop },
-      users: { cache: new FakeCollection(), fetch: noop },
-      guilds: { cache: new FakeCollection() },
-      channels: { cache: new FakeCollection(), fetch: noop },
+      user: { ...(client.user || {}), ...author, send: noop, setActivity: noop, setStatus: noop, setPresence: noop },
+      users: { cache: new FakeCollection([[selfId, author]]), fetch: async () => author },
+      guilds: { cache: new FakeCollection([["0", guild]]) },
+      channels: { cache: new FakeCollection([["0", channel]]), fetch: noop },
+      relationships: { cache: new FakeCollection() },
       rest: { get: noop, post: noop },
+      options: {},
+      api: {
+        channels: () => ({
+          settings: { put: noop, post: noop, patch: noop, delete: noop },
+          set: noop,
+          delete: noop,
+        }),
+      },
+      ws: { destroy: noop, send: noop },
+      _chronos: new Map(),
+      vcLogs: [],
       cooldowns: new Map(),
       commands: client.commands,
     },
