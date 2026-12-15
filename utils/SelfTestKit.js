@@ -106,6 +106,7 @@ export function makeSandbox(client, commandName) {
     stickers: { cache: new FakeCollection(), fetch: noop },
     bans: { fetch: noop },
     invites: { fetch: noop },
+    fetchAuditLogs: async () => ({ entries: new FakeCollection() }),
     permissionsFor: () => ({ has: () => true }),
     edit: noop,
     leave: noop,

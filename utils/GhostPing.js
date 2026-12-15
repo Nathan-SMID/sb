@@ -18,3 +18,19 @@ export function recordMessage(message) {
 export function checkDeleted(messageId) {
   return recent.get(messageId) || null;
 }
+
+export function listRecent() {
+  const cutoff = Date.now() - WINDOW_MS;
+  const out = [];
+  for (const [id, data] of recent) {
+    if (data.timestamp < cutoff) recent.delete(id);
+    else out.push({ id, ...data });
+  }
+  return out.sort((a, b) => b.timestamp - a.timestamp);
+}
+
+export function clearRecent() {
+  const total = recent.size;
+  recent.clear();
+  return total;
+}
