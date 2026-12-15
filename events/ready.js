@@ -24,7 +24,6 @@ import { startAutobump, startAutostats } from "../utils/ServerKit.js";
 import { startSelfAutomation } from "../utils/SelfKit.js";
 import { startAutoSend } from "../utils/AutoSend.js";
 import { startUtilityAutomation } from "../utils/ToolKit.js";
-import { RichPresence } from "@lng2004/discord.js-selfbot-v13";
 import { fileURLToPath } from "url";
 import path from "path";
 

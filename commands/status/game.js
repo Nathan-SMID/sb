@@ -17,8 +17,6 @@
  * @author faiz4sure
  */
 
-import { RichPresence } from "@lng2004/discord.js-selfbot-v13";
-
 export default {
   name: "game",
   description:
@@ -206,6 +204,13 @@ export default {
   async updatePresence(client) {
     if (!this.currentGame) {
       throw new Error("No game currently set. Use `+game set <game>` first.");
+    }
+
+    let RichPresence;
+    try {
+      ({ RichPresence } = await import("@lng2004/discord.js-selfbot-v13"));
+    } catch (err) {
+      throw new Error(`RichPresence indisponible : ${err.message}`);
     }
 
     const rpc = new RichPresence(client)

@@ -12,12 +12,16 @@ async function walk(dir) {
     else if (e.name.endsWith(".js")) {
       try {
         const mod = await import(pathToFileURL(p).href);
-        if (mod.default?.name) ok++; else bad.push(`${p}: pas de name`);
-      } catch (err) { bad.push(`${path.relative(root, p)}: ${err.message.split("\n")[0]}`); }
+        if (mod.default?.name) ok++;
+        else bad.push(`${path.relative(root, p)}: pas de name`);
+      } catch (err) {
+        bad.push(`${path.relative(root, p)}: ${err.message.split("\n")[0]}`);
+      }
     }
   }
 }
 await walk(root);
 console.log(`Commandes chargées : ${ok}`);
 console.log(`Erreurs : ${bad.length}`);
-for (const b of bad) console.log("  - " + b);
+for (const b of bad) console.log(`  - ${b}`);
+process.exit(bad.length ? 1 : 0);

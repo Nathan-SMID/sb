@@ -1,7 +1,55 @@
 import { log, loadConfig } from "./functions.js";
-import Groq from "groq-sdk";
-import { GoogleGenAI } from "@google/genai";
-import OpenAI from "openai";
+/**
+ * Chat client wrapper. SDKs are loaded on first use so the rest of the
+ * command tree still loads when an optional package is not installed.
+ */
+function createChatClient(moduleName, exportName, options) {
+  let clientPromise = null;
+  const getClient = async () => {
+    if (!clientPromise) {
+      clientPromise = import(moduleName).then((mod) =>
+        new mod[exportName](options)
+      );
+    }
+    return clientPromise;
+  };
+  return {
+    chat: {
+      completions: {
+        create: async (...args) => {
+          const client = await getClient();
+          return client.chat.completions.create(...args);
+        },
+      },
+    },
+  };
+}
+
+/**
+ * Gemini client wrapper. The SDK is loaded on first use so the rest of the
+ * command tree still loads when the optional package is not installed.
+ */
+function createGeminiClient(apiKey, httpOptions) {
+  let clientPromise = null;
+  const getClient = async () => {
+    if (!clientPromise) {
+      clientPromise = import("@google/genai").then(({ GoogleGenAI }) =>
+        new GoogleGenAI({ apiKey, httpOptions })
+      );
+    }
+    return clientPromise;
+  };
+  return {
+    models: new Proxy({}, {
+      get(_target, method) {
+        return async (...args) => {
+          const client = await getClient();
+          return client.models[method](...args);
+        };
+      },
+    }),
+  };
+}
 
 /**
  * AI Manager Module
@@ -41,7 +89,7 @@ class AIManager {
       const groqConfig = config.ai.groq;
       if (groqConfig && groqConfig.enabled && groqConfig.api_key) {
         try {
-          const client = new Groq({ apiKey: groqConfig.api_key, timeout: 10000 });
+          const client = createChatClient("groq-sdk", "default", { apiKey: groqConfig.api_key, timeout: 10000 });
           this.providers.set("groq", client);
           this.models.set("groq", groqConfig.model || "llama-3.1-8b-instant");
           log("Groq AI provider initialized successfully (10s timeout)", "info");
@@ -54,7 +102,7 @@ class AIManager {
       const geminiConfig = config.ai.gemini;
       if (geminiConfig && geminiConfig.enabled && geminiConfig.api_key) {
         try {
-          const client = new GoogleGenAI({ apiKey: geminiConfig.api_key, httpOptions: { timeout: 10000 } });
+          const client = createGeminiClient(geminiConfig.api_key, { timeout: 10000 });
           this.providers.set("gemini", client);
           this.models.set("gemini", geminiConfig.model || "gemini-2.0-flash");
           log("Google Gemini AI provider initialized successfully (10s timeout)", "info");
@@ -67,7 +115,7 @@ class AIManager {
       const openaiConfig = config.ai.openai;
       if (openaiConfig && openaiConfig.enabled && openaiConfig.api_key) {
         try {
-          const client = new OpenAI({
+          const client = createChatClient("openai", "default", {
             apiKey: openaiConfig.api_key,
             baseURL: openaiConfig.base_url || "https://api.openai.com/v1",
             timeout: 10000
