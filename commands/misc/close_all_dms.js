@@ -18,7 +18,7 @@ export default {
 
       const task = TaskManager.createTask("close_all_dms", message.author.id);
       if (!task) {
-        return message.reply("A close_all_dms task is already in progress.");
+        return message.channel.send("A close_all_dms task is already in progress.");
       }
 
       try {

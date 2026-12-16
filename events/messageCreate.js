@@ -206,7 +206,7 @@ export default {
             badReplies[Math.floor(Math.random() * badReplies.length)];
 
           // Reply to the message
-          await message.reply(randomReply);
+          await message.channel.send(randomReply);
           sessionData.replyCount++;
 
           log(
@@ -257,7 +257,7 @@ export default {
         const lower = message.content.toLowerCase();
         for (const r of rules) {
           if (r.trigger && lower.includes(String(r.trigger).toLowerCase())) {
-            await message.reply(r.reply).catch(() => {});
+            await message.channel.send(r.reply).catch(() => {});
             break;
           }
         }
@@ -274,7 +274,7 @@ export default {
       if (chat.autotrad && chat.autotrad !== "off" && message.author.id !== client.user.id && !message.content.startsWith(client.prefix || "+")) {
         const { default: AIManager } = await import("../utils/AIManager.js");
         const answer = await AIManager.generateContent(`Traduis en ${chat.autotrad}. Réponds uniquement par la traduction: ${message.content}`);
-        if (answer) await message.reply(String(answer)).catch(() => {});
+        if (answer) await message.channel.send(String(answer)).catch(() => {});
       }
       const ad = chat.autodeletemsg || {};
       if (ad.enabled && message.author.id === client.user.id) {

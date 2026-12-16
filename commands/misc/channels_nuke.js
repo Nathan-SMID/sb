@@ -26,7 +26,7 @@ export default {
 
       const task = TaskManager.createTask("channels_nuke", message.guild.id);
       if (!task) {
-        return message.reply(
+        return message.channel.send(
           "A channels_nuke task is already in progress for this server."
         );
       }

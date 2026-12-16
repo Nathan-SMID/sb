@@ -26,7 +26,7 @@ export default {
         message.author.id
       );
       if (!task) {
-        return message.reply(
+        return message.channel.send(
           "A remove_all_friends task is already in progress."
         );
       }

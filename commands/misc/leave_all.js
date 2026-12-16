@@ -17,7 +17,7 @@ export default {
 
       const task = TaskManager.createTask("leave_all", message.guild.id);
       if (!task) {
-        return message.reply(
+        return message.channel.send(
           "A leave_all task is already in progress for this server."
         );
       }

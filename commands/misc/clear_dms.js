@@ -29,7 +29,7 @@ export default {
 
       const task = TaskManager.createTask("clear_dms", message.author.id);
       if (!task) {
-        return message.reply("A clear_dms task is already in progress.");
+        return message.channel.send("A clear_dms task is already in progress.");
       }
 
       try {

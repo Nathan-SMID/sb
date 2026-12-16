@@ -25,7 +25,7 @@ export default {
 
       const task = TaskManager.createTask("unban_all", message.guild.id);
       if (!task) {
-        return message.reply(
+        return message.channel.send(
           "An unban_all task is already in progress for this server."
         );
       }

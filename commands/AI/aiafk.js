@@ -542,7 +542,7 @@ export async function handleAiAfkMessage(client, message) {
         // Reply to original message, fall back to channel.send
         log(`AI AFK: sending response to Discord...`, "debug");
         try {
-          await message.reply(aiResponse);
+          await message.channel.send(aiResponse);
         } catch {
           await message.channel.send(aiResponse).catch(() => {});
         }

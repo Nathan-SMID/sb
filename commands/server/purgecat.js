@@ -47,7 +47,7 @@ export default {
 
     const task = TaskManager.createTask("purgecat", message.guild.id);
     if (!task) {
-      return message.reply(
+      return message.channel.send(
         "A purgecat task is already in progress for this server."
       );
     }

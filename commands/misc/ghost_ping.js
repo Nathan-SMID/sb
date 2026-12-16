@@ -29,7 +29,7 @@ export default {
         message.guild?.id || message.author.id
       );
       if (!task) {
-        return message.reply("A ghost_ping task is already in progress.");
+        return message.channel.send("A ghost_ping task is already in progress.");
       }
 
       // Delete the command message to keep it hidden

@@ -121,6 +121,7 @@ export async function loadCommands(client) {
         await command.execute(client, message, args);
       } catch (error) {
         log(`Error executing ${command.name}: ${error.message}`, "error");
+        await message.channel.send(`> ❌ Erreur sur \`${command.name}\` : ${error.message}`).catch(() => {});
       }
     });
 

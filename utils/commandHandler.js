@@ -1,4 +1,4 @@
-import { log, hasPermissions } from './functions.js';
+import { log } from './functions.js';
 import chalk from 'chalk';
 
 /**
@@ -32,23 +32,9 @@ export function canExecuteCommand(command, message, client) {
         }
     }
     
-    // Check permissions if in a server and permissions are required
-    if (message.guild && command.permissions && command.permissions.length > 0) {
-        const missingPermissions = [];
-
-        for (const permission of command.permissions) {
-            if (!hasPermissions(message.member, permission)) {
-                missingPermissions.push(permission);
-            }
-        }
-        
-        // If missing any permissions
-        if (missingPermissions.length > 0) {
-            result.canExecute = false;
-            result.reason = `You need the following permissions to use this command: ${missingPermissions.join(', ')}`;
-            return result;
-        }
-    }
+    // Selfbot: the account runs the command as itself. Discord already
+    // enforces what the account can do at API level, so bot-style permission
+    // gates on command.permissions must not block execution here.
     
     return result;
 }
